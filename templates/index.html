@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>DALM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css" />
+    <!-- Google Fonts Roboto -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" />
+    <!-- MDB -->
+    <link rel="stylesheet" href="static/css/mdb.min.css" />
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="static/css/style.css" />
+    <meta charset="UTF-8">
+
+    <!-- Referências para arquivos .css e .js -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DALM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='mdb5-free-standard/css/mdb.min.css' )}}">
+</head>
+<body>
+    <!-- Barra de Navegação -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-body-tertiary">
+        <!-- Container wrapper -->
+        <div class="container-fluid">
+            <!-- Botão de alternância -->
+            <button data-mdb-collapse-init class="navbar-toggler" type="button" data-mdb-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Wrapper colapsável -->
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <!-- Marca da barra de navegação -->
+                <a class="navbar-brand mt-2 mt-lg-0" href="https://ppga.vr.uff.br/">
+                    <img src="https://www.gov.br/pt-br/apps/ufmt/@@images/imagem/mini" height="15" alt="Logo"
+                        loading="lazy" />
+                </a>
+                <!-- Links à esquerda -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin') }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://lattes.cnpq.br/1138897474101598">Desenvolvedor</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://lagos.sites.uff.br//">LAGOS</a>
+                    </li>
+                </ul>
+                <!-- Links à esquerda -->
+            </div>
+            <!-- Wrapper colapsável -->
+
+            <!-- Elementos à direita carrinho -->
+            <div class="d-flex align-items-center">
+                <!-- Ícone
+                <a class="text-reset me-3" href="#">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>  -->
+
+                <!-- Notificações -->
+                <div class="dropdown">
+                    <a data-mdb-dropdown-init class="text-reset me-3 dropdown-toggle hidden-arrow" href="#"
+                        id="navbarDropdownMenuLink" role="button" aria-expanded="false">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge rounded-pill badge-notification bg-danger">1</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuLink">
+                        <li>
+                            <a class="dropdown-item" href="#">Alguma notícia</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#">Outra notícia</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#">Algo mais aqui</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Avatar -->
+                <div class="dropdown">
+                    <a data-mdb-dropdown-init class="dropdown-toggle d-flex align-items-center hidden-arrow" href="#"
+                        id="navbarDropdownMenuAvatar" role="button" aria-expanded="false">
+                        <img src="https://www.gov.br/pt-br/apps/ufmt/@@images/imagem/mini" class="rounded-circle" height="25"
+                            alt="foto" loading="lazy" />
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuAvatar">
+                        <li>
+                          <a class="dropdown-item" href="https://www.uff.br">Site</a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" href="#" onclick="alternarTema()">Alternar Tema</a>
+                        </li>
+                        <li>
+                           <!-- <a class="dropdown-item" href="#">Sair</a> -->
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Elementos à direita -->
+        </div>
+        <!-- Container wrapper -->
+    </nav>
+    <!-- Barra de Navegação -->
+
+    <!-- Jumbotron -->
+    <div class="p-5 text-center bg-body-tertiary mb-5">
+        <h4 class="animated jello infinite mb-4">Responda o Questionário</h4>
+        <h1 class="mb-3">DALM</h1>
+        <h4 class="animated jello infinite mb-4">Diagnóstico de Adoção de Métodos Ativos “Active Learning Methods”.</h4>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('questionario') }}" role="button">Acesse o Questionário</a>
+    </div>
+    <!-- Jumbotron -->
+
+    <div class="container">
+        <div class="row">
+
+            <!-- Primeira coluna -->
+            <div class="col-md">
+
+                <!-- Cartão 1 -->
+                <div class="card mb-5">
+                    <div class="bg-image hover-overlay" data-mdb-ripple-init data-mdb-ripple-color="light">
+                        <img src="https://get.pxhere.com/photo/achievement-agreement-arms-bump-business-cheer-up-collaboration-colleagues-communication-connection-cooperation-deal-digital-device-diverse-fist-fist-bump-five-friends-friendship-group-hands-help-man-meeting-mobile-phone-network-notebook-office-partners-partnership-people-power-power-five-startup-success-support-team-team-building-teamwork-technology-togetherness-unity-wireless-wires-woman-wooden-table-work-workplace-workspace-product-furniture-job-desk-table-flooring-brand-1433619.jpg" class="img-fluid" />
+                        <a href="#!">
+                            <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Active Learning Methods</h5>
+                        <p class="card-text">As metodologias ativas estão promovendo uma educação transformadora e mais atrativa para os estudantes. Essas metodologias colocam o aluno como protagonista, em vez de um simples espectador, o que está mudando a forma como as instituições de ensino operam, tornando-se uma tendência nos processos de aprendizagem.
+                        </p>
+
+                        <h5 class="card-title">O que são metodologias ativas?</h5>
+                        <p class="card-text">
+                            As metodologias ativas caminham na direção oposta às metodologias tradicionais. Enquanto o modelo passivo coloca o aluno como receptor de conteúdos, nas metodologias ativas o processo pedagógico se baseia em atividades instrucionais, nas quais o estudante assume um papel protagonista.
+                        </p>
+
+                        <h5 class="card-title">Como surgiram?</h5>
+                        <p class="card-text">
+                            O termo começou a ser utilizado nos anos 90, com destaque para o livro *Active Learning: Creating Excitement in the Classroom* (1991), dos professores Charles Bonwell e James Eison. Eles definem a educação ativa como "qualquer coisa que faça os estudantes se envolverem em atividades e refletirem sobre o que estão fazendo".
+                        </p>
+                        <a href="https://" class="btn btn-primary">Saiba Mais</a>
+                    </div>
+                </div>
+                <!-- Cartão -->
+
+            </div>
+            <!-- Primeira coluna -->
+
+            <!-- Segunda coluna -->
+            <div class="col-md">
+
+                <!-- Cartão 2 -->
+                <div class="card mb-5">
+                    <div class="bg-image hover-overlay" data-mdb-ripple-init data-mdb-ripple-color="light">
+                        <img src="https://get.pxhere.com/photo/hand-play-environment-food-color-child-globe-world-close-up-earth-hands-ball-planet-keep-protection-protect-global-easter-egg-904856.jpg" class="img-fluid" />
+                        <a href="#!">
+                            <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Como outros países estão adotando essas metodologias?</h5>
+                        <p class="card-text">
+                            A aprendizagem ativa é uma tendência global. Países como os Estados Unidos, Finlândia, Singapura e Noruega estão aplicando metodologias como Aprendizagem Baseada em Problemas, Aprendizagem Investigativa e Gamificação em todos os níveis educacionais para tornar o processo de ensino mais envolvente e eficaz.
+                        </p>
+
+                        <h5 class="card-title">Tipos de metodologias ativas</h5>
+                        <p class="card-text">
+                            Existem várias metodologias ativas que podem ser aplicadas, incluindo:
+                            <ul>
+                                <li><b>Educação híbrida:</b> Combina aulas presenciais e virtuais, oferecendo experiências complementares.</li>
+                                <li><b>Gamificação:</b> Uso de jogos e competições para promover interatividade e colaboração.</li>
+                                <li><b>Sala de aula invertida:</b> O conteúdo é disponibilizado online e o tempo em sala é usado para discussão e interação.</li>
+                                <li><b>Aprendizagem baseada em problemas (PBL):</b> Alunos resolvem problemas propostos pelo professor em colaboração.</li>
+                                <li><b>Mãos à obra (Hands-on):</b> Os alunos desenvolvem produtos ou protótipos para resolver problemas práticos.</li>
+                            </ul>
+                        </p>
+
+                        <a href="https://" class="btn btn-primary">Saiba Mais</a>
+                    </div>
+                </div>
+                <!-- Cartão -->
+
+            </div>
+            <!-- Segunda coluna -->
+
+            <!-- Terceira coluna -->
+            <div class="col-md">
+
+                <!-- Cartão 3 -->
+                <div class="card mb-5">
+                    <div class="bg-image hover-overlay" data-mdb-ripple-init data-mdb-ripple-color="light">
+                        <img src="https://get.pxhere.com/photo/writing-working-table-person-group-people-technology-meeting-biology-corporate-office-professional-business-partnership-men-papers-startup-team-design-strategy-teamwork-planning-learning-conference-casual-network-company-businessman-homework-seminar-cooperation-successful-colleagues-start-up-post-it-notes-silicon-valley-764675.jpg" class="img-fluid" />
+                        <a href="#!">
+                            <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Objetivo das metodologias ativas</h5>
+                        <p class="card-text">
+                            O principal objetivo das metodologias ativas é preparar os estudantes para o futuro, desenvolvendo competências como pensamento crítico, autonomia e cooperação. Elas transformam a forma de ensinar, criando ambientes de aprendizado mais interativos e motivadores.
+                        </p>
+
+                        <h5 class="card-title">Importância e benefícios</h5>
+                        <p class="card-text">
+                            As metodologias ativas ajudam a criar ambientes de aprendizagem dinâmicos, promovendo o engajamento dos alunos, redução da evasão escolar e melhoria no desempenho acadêmico. Além disso, elas incentivam o desenvolvimento de habilidades essenciais para o mercado de trabalho, como criatividade, responsabilidade e trabalho em equipe.
+                        </p>
+                        <a href="https://" class="btn btn-primary">Saiba Mais</a>
+                    </div>
+                </div>
+                <!-- Cartão -->
+
+            </div>
+            <!-- Terceira coluna -->
+
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="text-center text-lg-start bg-body-tertiary text-muted">
+        <!-- Seção: Mídias sociais -->
+        <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
+            <!-- Esquerda -->
+            <div class="me-5 d-none d-lg-block">
+                <span>Conecte-se conosco nas redes sociais:</span>
+            </div>
+            <!-- Esquerda -->
+
+            <!-- Direita -->
+            <div>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-google"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            <!-- Direita -->
+        </section>
+        <!-- Seção: Mídias sociais -->
+
+        <!-- Seção: Links  -->
+        <section class="">
+            <div class="container text-center text-md-start mt-5">
+                <!-- Linha da grade -->
+                <div class="row mt-3">
+                    <!-- Coluna da grade -->
+                    <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                        <!-- Conteúdo -->
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            <i class="fas fa-gem me-3"></i>Projetos
+                        </h6>
+                        <p>
+                            Análise de Dados em Tempo Real, Controle de Dispositivos Embarcados por Meio de Interfaces Web
+                        </p>
+                    </div>
+                    <!-- Coluna da grade -->
+
+                    <!-- Coluna da grade -->
+                    <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            Produtos
+                        </h6>
+                        <p>
+                            <a href="#!" class="text-reset">Diagnóstico de Prontidão Digital</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">Python para Ciência de dados</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">Sistemas IOT</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">AI</a>
+                        </p>
+                    </div>
+                    <!-- Coluna da grade -->
+
+                    <!-- Coluna da grade -->
+                   <!-- <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            Links Úteis
+                        </h6>
+                        <p>
+                            <a href="#!" class="text-reset">Preços</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">Configurações</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">Pedidos</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">Ajuda</a>
+                        </p>
+                    </div> -->
+                    <!-- Coluna da grade -->
+
+                    <!-- Coluna da grade -->
+                    <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4">Contato</h6>
+                        <p><i class="fas fa-home me-3"></i> Barra do Garças - MT</p>
+                        <p>
+                            <i class="fas fa-envelope me-3"></i>
+                            info@example.com
+                        </p>
+                       <!-- <p><i class="fas fa-phone me-3"></i> + 01 234 567 88</p>
+                        <p><i class="fas fa-print me-3"></i> + 01 234 567 89</p> -->
+                    </div>
+                    <!-- Coluna da grade -->
+                </div>
+                <!-- Linha da grade -->
+            </div>
+        </section>
+        <!-- Seção: Links  -->
+
+        <!-- Direitos autorais -->
+        <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.05);">
+            © 2024 Direitos Autorais:
+            <a class="text-reset fw-bold" href="#">Designer</a>
+        </div>
+        <!-- Direitos autorais -->
+    </footer>
+    <!-- Footer -->
+    <script>
+  // Função para alternar entre os modos de tema
+  function alternarTema() {
+    // Obtenha a tag html
+    var htmlTag = document.querySelector('html');
+
+    // Verifique se o tema atual é claro ou escuro e alterne
+    if (htmlTag.getAttribute('data-mdb-theme') === 'dark') {
+      htmlTag.setAttribute('data-mdb-theme', 'light');
+    } else {
+      htmlTag.setAttribute('data-mdb-theme', 'dark');
+    }
+  }
+</script>
+<!-- Adicione os scripts opcionais do Bootstrap para estilização -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- MDB -->
+    <script type="text/javascript" src="static/js/mdb.min.js"></script>
+    <!-- Custom scripts -->
+    <script type="text/javascript" src="static/js/script.js"></script>
+    <script type="text/javascript" src="{{ url_for('static', filename='mdb5-free-standard/js/mdb.umd.min.js' )}}"></script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge" />
+  <title>Dashboard Prontidão Digital</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='MDB/css/mdb.min.css' )}}">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css" />
+  <!-- Google Fonts Roboto -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" />
+  <!-- MDB -->
+  <link rel="stylesheet" href="static/bootstrap-5-admin-template-main/css/mdb.min.css" />
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="static/bootstrap-5-admin-template-main/css/admin.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js" integrity="sha512-d9xgZrVZpmmQlfonhQUvTR7lMPtO7NkZMkA0ABN3PHCbKA5nqylQ/yWlFAyY6hYgdF1Qh6nYiuADWwKB4C2WSw=="crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <!-- Navegação Principal -->
+  <header>
+    <!-- Barra Lateral -->
+    <nav id="sidebarMenu" class="navbar-collapse d-lg-block sidebar bg-white">
+      <div class="position-sticky">
+        <div class="list-group list-group-flush mx-3 mt-4">
+          <a href="{{ url_for('index') }}" class="list-group-item list-group-item-action py-2" data-mdb-ripple-init aria-current="true">
+            <i class="fas fa-tachometer-alt fa-fw me-3"></i><span>Pagina principal</span>
+          </a>
+          <a href="{{ url_for('generate_all_graph') }}" class="list-group-item list-group-item-action py-2" data-mdb-ripple-init>
+            <i class="fas fa-chart-area fa-fw me-3"></i><span>Grafico Matriz 2x2</span>
+          </a>
+          <a href="{{ url_for('distribution_chart') }}" class="list-group-item list-group-item-action py-2" data-mdb-ripple-init><i
+              class="fas fa-chart-bar fa-fw me-3"></i><span>Gráfico de Distribuição</span></a>
+          <a href="{{ url_for('box_plot') }}" class="list-group-item list-group-item-action py-2" data-mdb-ripple-init><i
+              class="fas fa-chart-bar fa-fw me-3"></i><span>Gráfico de Caixa</span></a>
+          <!-- <a href="{{ url_for('radar_chart', setor='Pro-Reitoria') }}" class="list-group-item list-group-item-action py-2" data-mdb-ripple-init><i
+              class="fas fa-chart-line fa-fw me-3"></i><span>Radar ProReitoria</span></a>
+          <a href="{{ url_for('radar_chart', setor='GAP') }}" class="list-group-item list-group-item-action py-2" data-mdb-ripple-init><i
+              class="fas fa-chart-line fa-fw me-3"></i><span>Radar GAP</span></a>
+          <a href="{{ url_for('radar_chart', setor='GGE') }}" class="list-group-item list-group-item-action py-2" data-mdb-ripple-init>
+            <i class="fas fa-chart-line fa-fw me-3"></i><span>Radar GGE</span></a>
+          <a href="{{ url_for('radar_chart', setor='GPGP') }}" class="list-group-item list-group-item-action py-2" data-mdb-ripple-init><i
+              class="fas fa-chart-line fa-fw me-3"></i><span>Radar GPGP</span></a>
+          <a href="{{ url_for('radar_chart', setor='ICBS') }}" class="list-group-item list-group-item-action py-2" data-mdb-ripple-init><i
+              class="fas fa-chart-line me-3"></i><span>Radar ICBS</span></a>
+          <a href="{{ url_for('radar_chart', setor='ICET') }}" class="list-group-item list-group-item-action py-2" data-mdb-ripple-init><i
+              class="fas fa-chart-line fa-fw me-3"></i><span>Radar ICET</span></a>
+          <a href="{{ url_for('radar_chart', setor='ICHS') }}" class="list-group-item list-group-item-action py-2" data-mdb-ripple-init><i
+              class="fas fa-chart-line fa-fw me-3"></i><span>Radar ICHS</span></a>
+          <a href="{{ url_for('radar_chart', setor='Prefeitura') }}" class="list-group-item list-group-item-action py-2" data-mdb-ripple-init><i
+              class="fas fa-chart-line me-3"></i><span>Radar Prefeitura</span></a> -->
+
+
+        </div>
+      </div>
+    </nav>
+    <!-- Barra Lateral -->
+
+    <!-- Barra de Navegação -->
+    <nav id="main-navbar" class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+      <!-- Container -->
+      <div class="container-fluid">
+        <!-- Botão de alternância -->
+        <button class="navbar-toggler" type="button" data-mdb-collapse-init data-mdb-target="#sidebarMenu"
+          aria-controls="sidebarMenu" aria-expanded="false" aria-label="Alternar navegação">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Marca -->
+        <a class="navbar-brand mt-2 mt-lg-0" href="#">
+                    <img src="https://www.gov.br/pt-br/apps/ufmt/@@images/imagem/mini" height="15" alt="Logo"
+                        loading="lazy" />
+                </a>
+        <!-- Formulário de pesquisa -->
+        <form class="d-none d-md-flex input-group w-auto my-auto">
+          <input autocomplete="off" type="search" class="form-control rounded"
+            placeholder='Pesquisar (ctrl + "/" para focar)' style="min-width: 225px" />
+          <span class="input-group-text border-0"><i class="fas fa-search"></i></span>
+        </form>
+
+        <!-- Links à direita -->
+        <ul class="navbar-nav ms-auto d-flex flex-row">
+          <!-- Dropdown de Notificações -->
+          <li class="nav-item dropdown">
+            <a class="nav-link me-3 me-lg-0 dropdown-toggle hidden-arrow" href="#" id="navbarDropdownMenuLink"
+              role="button" data-mdb-dropdown-init aria-expanded="false">
+              <i class="fas fa-bell"></i>
+              <span class="badge rounded-pill badge-notification bg-danger">1</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuLink">
+              <li><a class="dropdown-item" href="#">Alguma notícia</a></li>
+              <li><a class="dropdown-item" href="#">Outra notícia</a></li>
+              <li>
+                <a class="dropdown-item" href="#">Algo mais</a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Ícone-->
+          <li class="nav-item">
+            <a class="nav-link me-3 me-lg-0" href="#">
+              <i class="fas fa-fill-drip"></i>
+            </a>
+          </li>
+          <!--Ícone -->
+          <li class="nav-item me-3 me-lg-0">
+            <a class="nav-link" href="#">
+              <i class="fas fa-ellipsis-v"></i>
+            </a>
+          </li>
+
+          <!-- Icon dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link me-3 me-lg-0 dropdown-toggle hidden-arrow" href="#" id="navbarDropdown" role="button"
+              data-mdb-dropdown-init aria-expanded="false">
+              <i class="united kingdom flag m-0"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+              <li>
+                <a class="dropdown-item" href="#"><i class="united kingdom flag"></i>English
+                  <i class="fa fa-check text-success ms-2"></i></a>
+              </li>
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+              <li>
+                <a class="dropdown-item" href="#"><i class="poland flag"></i>Polski</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#"><i class="china flag"></i>中文</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#"><i class="japan flag"></i>日本語</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#"><i class="germany flag"></i>Deutsch</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#"><i class="france flag"></i>Français</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#"><i class="spain flag"></i>Español</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#"><i class="russia flag"></i>Русский</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#"><i class="portugal flag"></i>Português</a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Avatar -->
+          <li class="nav-item dropdown">
+            <a data-mdb-dropdown-init class="dropdown-toggle d-flex align-items-center hidden-arrow" href="#"
+                        id="navbarDropdownMenuLink" role="button" aria-expanded="false">
+                        <img src="https://www.gov.br/pt-br/apps/ufmt/@@images/imagem/mini" class="rounded-circle" height="25"
+                            alt="foto" loading="lazy" />
+                    </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuLink">
+              <li><a class="dropdown-item" href="https://">Site</a></li>
+              <!-- <li><a class="dropdown-item" href="#">Configurações</a></li> -->
+              <li><a class="dropdown-item" href="{{url_for('index')}}">Sair</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <!-- Container -->
+    </nav>
+    <!-- Barra de Navegação -->
+  </header>
+  <!-- Navegação Principal -->
+
+  <!-- Página de conteúdo -->
+  <main style="margin-top: 58px;">
+    <div class="container-fluid">
+      <!-- Título da Página -->
+      <h1 class="mt-4">Representação Gráfica</h1>
+      <!-- Barra de Navegação do Breadcrumb -->
+      <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="{{ url_for('admin') }}">Painel principal</a></li>
+        <li class="breadcrumb-item active">Contextos</li>
+      </ol>
+
+      <!-- Cartões da Página -->
+      <div class="row">
+        <div class="col-xl-3 col-md-6">
+          <div class="card bg-primary text-white mb-4">
+            <div class="card-body">I - Baixa Intenção</div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card bg-warning text-white mb-4">
+            <div class="card-body">II - Embrionário</div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card bg-success text-white mb-4">
+            <div class="card-body">III - Inclusão Curricular</div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card bg-danger text-white mb-4">
+            <div class="card-body">IV - Maturidade de Adoção</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico de Linha - comentado
+     <div class="card mb-4">
+        <div class="card-header">
+          <i class="fas fa-chart-area me-1"></i> Exemplo de Gráfico de Linha
+        </div>
+        <div class="card-body">
+          <canvas id="myAreaChart" width="100%" height="40"></canvas>
+        </div>
+      </div> -->
+
+
+      <!-- Tabelas -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <i class="fas fa-table me-1"></i> Quadro de Associação: Contexto x Estratégia de adoção.
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+              <thead>
+                <tr>
+                  <th>Contexto</th>
+                  <th>Características</th>
+                  <th>Estratéias de Adoção</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Linha 1-->
+                <tr>
+                   <td>I - Baixa Intenção</td>
+                   <td>
+                      O contexto de baixa intenção de adoção é caracterizado pelo reduzido apoio dos dirigentes da instituição.
+                      Os docentes são horistas e atuam em outras organizações, e os alunos buscam mais uma formação técnica para garantia de emprego.
+                      Com pouca capacidade de investimento, não há meios para uso de recursos sofisticados e nem uma equipe qualificada em métodos ativos.
+                      Os jogos de negócios são desconhecidos, e o esforço de adoção é de interesse individual do docente.
+                   </td>
+                   <td>
+                      Ação Gamificada:
+                      <ul style="padding-left: 20px; margin: 0;">
+                         <li>Usar recursos gratuitos para competição de conteúdo;</li>
+                         <li>Desenvolver uma atividade educacional como componente de uma disciplina;</li>
+                         <li>Não usar jogo de negócios, mas atividades gamificadas para o engajamento.</li>
+                      </ul>
+                    </td>
+                </tr>
+
+                <!-- Linha 2-->
+                <tr>
+                  <td>II - Embrionário</td>
+                  <td>Neste contexto a direção acadêmica tem a preocupação na retenção das matrículas e por isso seguirá as diretrizes de órgãos avaliadores, seguindo a exigência mínima. Já apresenta docentes com carga horária parcial e atuação em coordenações específicas. O perfil dos estudantes é de jovens ainda indecisos com a formação.A capacidade de investimento segue uma análise dos benefícios gerados pelo valor gasto. No corpo docente há profissionais interessados por métodos ativos e a proposta de jogo de negócios já foi discutida, mas não consolidada, pois deve ser um recurso utilizados por todos os cursos de instituição.</td>
+                  <td>
+                      Evento de Integração:
+                      <ul style="padding-left: 20px; margin: 0;">
+                        <li>Planejar um evento que use jogo de negócios para buscar fontes complementares de investimento;</li>
+                        <li>Vincular a ação com horas de uma atividade acadêmica curricular;</li>
+                        <li>Escolher uma solução de jogo de negócios de baixa complexidade e plataforma acessível.</li>
+                        </ul>
+                    </td>
+                </tr>
+                <!-- Linha 3-->
+                <tr>
+                  <td>III - Inclusão Curricular</td>
+                  <td>No contexto favorável para a inclusão do jogo de negócios como componente curricular, os dirigentes possuem uma orientação para a formação de qualidade e a gestão do curso é entusiasta em inovações educacionais. Neste cenário, pelo menos a metade dos docentes atuam de forma integral no curso e os discentes são jovens que possuem uma trajetória de formação regular. A direção acadêmica por estar acompanhando as tendências educacionais pode investir numa solução de jogo de negócios permanente e a implantação dependerá de uma equipe de docentes com alguma experiência ou já qualificada na condução de métodos ativos. É comum neste contexto observar que a utilização já aconteceu, mas por falta de uma ação planejada, esta não seguiu adiante.Para a possibilidade de sucesso a gestão do curso costuma a organizar um grupo de docentes de áreas complementares (ex. NDE) para planejar a execução como uma ou duas disciplinas do projeto pedagógico do curso.</td>
+                  <td>
+                      Jogo como disciplina:
+                      <ul style="padding-left: 20px; margin: 0;">
+                        <li>Formar uma equipe multidisciplinar para planejamento da adoção;</li>
+                        <li>Escolher uma solução de jogo de negócios de média complexidade e com recursos de ajuste flexível;</li>
+                        <li>Qualificar a equipe sobre a proposta e condução do jogo de negócios;</li>
+                        <li>Criar mecanismos de avaliação de aprendizagem que combine competências cognitivas e socioemocionais (soft skills);</li>
+                        <li>Combinar o jogo de negócios com outras atividades do ciclo vivencial e com gamificação;</li>
+                        <li>Prover relatórios do estudante integrando o desempenho no jogo, no curso e seu estilo de aprendizagem.</li>
+                        </ul>
+                    </td>
+                </tr>
+                <!-- Linha 4-->
+                <tr>
+                  <td>IV - Maturidade de Adoção</td>
+                  <td>O contexto de maturidade significa uma evolução da inclusão curricular do jogo de negócios e, provavelmente, não será um cenário indicado na primeira experiência de uso.Neste contexto, a organização possui políticas consistentes da garantia do aprendizado, seguindo padrões que são superiores aos indicados. A gestão do curso, além de favorável as estratégias de aprendizagem modernas, também possui protagonismo junto à direção acadêmica. A maior parte do corpo docente tem atuação integral e está vinculado também a pós-graduação. Os estudantes possuem um perfil que combina profissionais com potencial de crescimento na carreira e jovens que superaram a concorrência da seleção para ingresso no curso. Com capacidade de investimento arrojada, a organização busca recursos que possam diferenciar seus cursos e possui em seu quadro docente, profissionais com experiência e alguma qualificação no assunto, por isso será necessário a tecnologia mais adequada para a melhoria, decisão que geralmente é mediada por um setor ou coordenação oficialmente destinada aos assuntos de incorporação de tecnologias educacionais.</td>
+                  <td>
+                      Laboratório de Gestão:
+                      <ul style="padding-left: 20px; margin: 0;">
+                        <li>Criar um programa acadêmico que utilize o jogo de negócios como recurso integrador da grade curricular;</li>
+                        <li>Desenvolver processos que permitam a criação de ambientes laboratoriais para testar modelos e técnicas de gestão, assim como produzir conhecimento técnico e científico por meio do jogo de negócios;</li>
+                        <li>Estimular um grupo de docentes a pesquisar e desenvolver melhorias constantes no ambiente laboratorial de gestão (Grupo de pesquisa);</li>
+                        <li>Ampliar a avaliação de aprendizagem que combine competências cognitivas e socioemocionais (soft skills) com o incentivo a iniciação científica e tecnológica dos estudantes; </li>
+                        <li>Selecionar a plataforma de jogo de negócios com a maior flexibilidade, incluindo a possibilidade de desenvolvimento próprio;</li>
+                        <li>Desenvolver um processo de monitoramento dos resultados do programa.</li>
+                        </ul>
+                    </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+  <!-- Página de conteúdo -->
+
+  <!-- Rodapé -->
+  <footer class="py-4 bg-light mt-auto">
+    <div class="container-fluid">
+      <div class="d-flex align-items-center justify-content-between small">
+        <div class="text-muted">© 2024 Designer - Todos os direitos reservados</div>
+        <div>
+          <a href="https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/documentos-de-publicacoes/web-guia-anpd-tratamento-de-dados-para-fins-academicos.pdf">Política de Privacidade</a>
+          &middot;
+          <!--<a href="#">Termos & Condições</a> -->
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Rodapé -->
+
+  <!-- Scripts JavaScript -->
+  <!-- Bootstrap core JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+  <!-- Core MDB JS -->
+  <script type="text/javascript" src="js/mdb.min.js"></script>
+  <!--Gráfico de Linha-->
+  <script>
+    // Line Chart Example
+    var ctx = document.getElementById('myAreaChart');
+    var myLineChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ["January", "February", "March", "April", "May", "June", "July"],
+        datasets: [{
+          label: "Sessions",
+          lineTension: 0.3,
+          backgroundColor: "rgba(2,117,216,0.2)",
+          borderColor: "rgba(2,117,216,1)",
+          pointRadius: 5,
+          pointBackgroundColor: "rgba(2,117,216,1)",
+          pointBorderColor: "rgba(255,255,255,0.8)",
+          pointHoverRadius: 5,
+          pointHoverBackgroundColor: "rgba(2,117,216,1)",
+          pointHitRadius: 20,
+          pointBorderWidth: 2,
+          data: [1, 3, 5, 8, 10, 12, 15],
+        }],
+      },
+      options: {
+        scales: {
+          x: {
+            time: {
+              unit: 'date'
+            },
+            grid: {
+              display: false
+            },
+            ticks: {
+              maxTicksLimit: 7
+            }
+          },
+          y: {
+            ticks: {
+              min: 0,
+              max: 15,
+              maxTicksLimit: 5
+            },
+            grid: {
+              color: "rgba(0,0,0,.125)"
+            }
+          },
+        },
+        plugins: {
+          legend: {
+            display: false
+          },
+        }
+      }
+    });
+  </script>
+
+ <!--Main layout-->
+  <!-- MDB -->
+  <script type="text/javascript" src="static/bootstrap-5-admin-template-main/js/mdb.umd.min.js"></script>
+  <!-- Custom scripts -->
+  <script type="text/javascript" src="static/bootstrap-5-admin-template-main/js/admin.js"></script>
+ </body>
+
+</html>
+
